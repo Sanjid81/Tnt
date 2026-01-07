@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.lead-text {
+    font-family: theme('fontFamily.body');
+    font-size: 20px;
+    line-height: 16px;
+    font-weight: 500;
+}
+
+@media (min-width: 768px) {
+    .lead-text {
+        font-size: 24px;
+        line-height: 33px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .lead-text {
+        font-size: 28px;
+        line-height: 36px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .lead-text {
+        font-size: 32px;
+        line-height: 40px;
+    }
+}

@@ -1,72 +1,63 @@
 <?php
-$slides = get_query_var('slides');
+$fields = get_query_var('fields', []);
+$bg_url = !empty($fields['bg_image']) ? esc_url(wp_get_attachment_image_url($fields['bg_image'], 'full')) : '';
+?>
 
-if ($slides):
-    ?>
-    <div class="hero-section">
-        <div class="swiper">
-            <div class="swiper-wrapper">
-                <?php foreach ($slides as $slide):
+<section class="relative h-screen w-full overflow-hidden">
 
-                    // ------------------------------
-                    // Variables declared at top
-                    // ------------------------------
-                    $title = $slide['title'] ?? '';
-                    $highlight_text = $slide['highlight_text'] ?? '';
-                    $description = $slide['description'] ?? '';
-                    $button_text = $slide['button_text'] ?? 'Get Started';
-                    $button_link = $slide['button_link'] ?? '#contact';
-                    $image_id = $slide['image'] ?? '';
-                    $image_url = wp_get_attachment_image_url($image_id, 'full');
-                    $alt_text = get_post_meta($image_id, '_wp_attachment_image_alt', true) ?: $title;
-                    ?>
-                    <div class="swiper-slide">
-                        <div class="content-wraper">
-                            <div class="slide-content">
-                                <h1 class="slide-title" data-aos="fade-up">
-                                    <?php echo esc_html($title); ?>
-                                    <?php if ($highlight_text): ?>
-                                        <span><?php echo esc_html($highlight_text); ?></span>
-                                    <?php endif; ?>
-                                </h1>
+    <!-- Background Image -->
+    <div class="absolute inset-0 bg-cover bg-center"
+         style="background-image: url('<?php echo $bg_url; ?>');">
+        <div class="absolute inset-0 bg-black/60"></div>
+    </div>
 
-                                <p class="slide-description"
-                                data-aos="fade-up"><?php echo esc_html($description); ?></p>
+    <!-- Content -->
+    <div class="relative z-10 h-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-col justify-center">
+        <div class="max-w-3xl">
 
-                                <a href="<?php echo esc_url($button_link); ?>" class="primary-button" data-aos="fade-up">
-                                    <div class="button-text">
-                                        <?php echo esc_html($button_text); ?>
-                                    </div>
-                                    <!-- SVG arrow icon -->
-                                    <svg width="44" height="44" viewBox="0 0 44 44" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <rect width="44" height="44" rx="22" fill="#BC001A" />
-                                        <g clip-path="url(#clip0_642_270)">
-                                            <path d="M16.166 17H26.9993V27.8333" stroke="white" stroke-width="2"
-                                                stroke-miterlimit="10" />
-                                            <path d="M16 28L27 17" stroke="white" stroke-width="2" stroke-miterlimit="10" />
-                                        </g>
-                                        <defs>
-                                            <clipPath id="clip0_642_270">
-                                                <rect width="20" height="20" fill="white" transform="translate(12 12)" />
-                                            </clipPath>
-                                        </defs>
-                                    </svg>
-                                </a>
-                            </div>
+            <!-- Heading -->
+            <h1 class="text-white text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-8">
+                <?php echo esc_html($fields['heading'] ?? ''); ?>
+            </h1>
 
-                            <?php if ($image_url): ?>
-                                <div class="slide-image" data-aos="fade-up">
-                                    <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($alt_text); ?>">
-                                </div>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
+            <!-- Buttons -->
+            <div class="flex flex-wrap gap-4 mb-12">
+
+                <?php if (!empty($fields['btn_one_text'])) : ?>
+                    <a href="<?php echo esc_url($fields['btn_one_link'] ?? '#'); ?>"
+                       class="bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-4 rounded transition duration-300 flex items-center gap-2">
+                        <?php echo esc_html($fields['btn_one_text']); ?>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                  clip-rule="evenodd"/>
+                        </svg>
+                    </a>
+                <?php endif; ?>
+
+                <?php if (!empty($fields['btn_two_text'])) : ?>
+                    <a href="<?php echo esc_url($fields['btn_two_link'] ?? '#'); ?>"
+                       class="border-2 border-white text-white hover:bg-white hover:text-gray-900 font-semibold px-8 py-4 rounded transition duration-300 flex items-center gap-2">
+                        <?php echo esc_html($fields['btn_two_text']); ?>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                  clip-rule="evenodd"/>
+                        </svg>
+                    </a>
+                <?php endif; ?>
+
             </div>
 
-            <!-- Pagination -->
-            <div class="swiper-pagination"></div>
+            <!-- Bottom Text -->
+            <div class="max-w-md">
+                <p class="text-white text-sm sm:text-base leading-relaxed">
+                    <?php echo esc_html($fields['description'] ?? ''); ?>
+                </p>
+            </div>
+
         </div>
     </div>
-<?php endif; ?>
+</section>
+<?php
+        
